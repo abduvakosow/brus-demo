@@ -1,0 +1,79 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style></head><body>
+<title>Брусчатка «Пример»</title>
+<meta name="claude:search" content="Образец сайта-витрины брусчатки вымышленной фирмы. Виды плитки с примерными ценами, калькулятор площади и форма заявки. Цены, товары и телефон вымышленные.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Одна колонка: крупный заголовок, каталог, расчёт, заявка; кнопки связи всегда внизу */
+:root{--bg:#eceeeb;--card:#fbfcfa;--fg:#20262a;--muted:#52605f;--line:#cbd1cc;--accent:#a63d24;--on:#fff;--stone:#8d9596;--gap:#5e6667;
+--font:'Golos Text',system-ui,sans-serif;--head:'Unbounded','Golos Text',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b1d;--card:#22282a;--fg:#eef1ee;--muted:#b4bfbc;--line:#3b4446;--accent:#e4785a;--on:#17100e;--gap:#2c3234;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171b1d;--card:#22282a;--fg:#eef1ee;--muted:#b4bfbc;--line:#3b4446;--accent:#e4785a;--on:#17100e;--gap:#2c3234;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:19px/1.55 var(--font)}
+main{max-width:720px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:110px}
+.note{margin:12px 0;padding:10px 14px;border:2px dashed var(--accent);border-radius:8px;font-size:16px}
+h1,h2,h3{font-family:var(--head);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,9vw,54px);margin:20px 0 8px}
+h2{font-size:24px;margin:40px 0 14px}
+h3{font-size:19px}
+p{margin:6px 0}.muted{color:var(--muted)}
+.pave{height:120px;background-color:var(--gap)}
+.brick{background:linear-gradient(var(--gap) 4px,transparent 4px) 0 0/100% 30px,linear-gradient(90deg,var(--gap) 4px,transparent 4px) 0 0/60px 60px,linear-gradient(90deg,var(--gap) 4px,transparent 4px) 30px 30px/60px 60px,var(--stone)}
+.brick.hero{height:90px;border-radius:10px;margin-top:16px}
+.square{background:linear-gradient(var(--gap) 4px,transparent 4px) 0 0/40px 40px,linear-gradient(90deg,var(--gap) 4px,transparent 4px) 0 0/40px 40px,#a9694f}
+.hex{background:radial-gradient(circle,#b9bdb6 0 17px,transparent 18px) 0 0/40px 40px,radial-gradient(circle,#99a09a 0 12px,transparent 13px) 20px 20px/40px 40px,var(--gap)}
+.items{display:grid;gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.item div.t{padding:14px 16px}
+.price{font-size:24px;font-weight:700}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600}
+input,select{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.total{font:700 28px/1.3 var(--head);font-variant-numeric:tabular-nums}
+button{font:600 20px var(--font);padding:14px;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
+button.alt{background:var(--card);color:var(--fg)}
+:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+#msg{font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Unbounded:wght@700&display=swap">
+<main>
+<p class="note"><b>Образец.</b> Всё вымышленное: название, адрес, виды брусчатки, цены и телефон. Заявки никуда не отправляются.</p>
+<h1>Брусчатка «Пример»</h1>
+<p>Брусчатка для двора, дорожек и въезда. Название фирмы и адрес вымышленные.</p>
+<div class="pave brick hero" aria-hidden="true"></div>
+
+<h2>Виды и цены</h2>
+<div class="items">
+<article class="item"><div class="pave brick" aria-hidden="true"></div><div class="t"><h3>Кирпичик серый</h3><p class="muted">Для дорожек и двора, 4 см</p><p class="price">650 сом за м²</p></div></article>
+<article class="item"><div class="pave square" aria-hidden="true"></div><div class="t"><h3>Квадрат красный</h3><p class="muted">Для двора и площадок, 4 см</p><p class="price">750 сом за м²</p></div></article>
+<article class="item"><div class="pave hex" aria-hidden="true"></div><div class="t"><h3>Усиленная для въезда</h3><p class="muted">Под машину, 6 см</p><p class="price">900 сом за м²</p></div></article>
+</div>
+
+<h2>Посчитать стоимость</h2>
+<form id="f" novalidate>
+<label>Вид брусчатки<select id="kind"><option value="650">Кирпичик серый</option><option value="750">Квадрат красный</option><option value="900">Усиленная для въезда</option></select></label>
+<label>Длина, метров<input id="len" type="number" min="0" step="0.1" inputmode="decimal" value="5"></label>
+<label>Ширина, метров<input id="wid" type="number" min="0" step="0.1" inputmode="decimal" value="4"></label>
+<p class="total" id="total" aria-live="polite"></p>
+<p class="muted">Только материал. Доставка и укладка считаются отдельно.</p>
+<h2>Оставить заявку</h2>
+<label>Ваше имя<input id="name" autocomplete="name"></label>
+<label>Ваш телефон<input id="phone" type="tel" autocomplete="tel"></label>
+<button type="submit">Отправить заявку</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<div class="bar"><button id="call">Позвонить</button><button id="wa" class="alt">WhatsApp</button></div>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){const a=(+$('len').value||0)*(+$('wid').value||0);
+$('total').textContent=a>0?`${(+a.toFixed(2)).toLocaleString('ru-RU')} м² ≈ ${Math.round(a*$('kind').value).toLocaleString('ru-RU')} сом`:'Введите длину и ширину';}
+['kind','len','wid'].forEach(i=>$(i).addEventListener('input',calc));calc();
+function say(t){$('msg').textContent=t;$('msg').scrollIntoView({block:'center'})}
+$('f').addEventListener('submit',e=>{e.preventDefault();
+say(!$('name').value.trim()||!$('phone').value.trim()?'Напишите имя и телефон.':'Это образец: заявка не отправлена. На рабочем сайте её получит владелец.')});
+$('call').onclick=()=>say('Это образец. Здесь будет звонок на номер фирмы: +996 XXX XXX XXX.');
+$('wa').onclick=()=>say('Это образец. Здесь откроется чат WhatsApp с фирмой.');
+</script>
+</body></html>
