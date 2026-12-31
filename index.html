@@ -72,7 +72,7 @@ $('total').textContent=a>0?`${(+a.toFixed(2)).toLocaleString('ru-RU')} м² ≈ 
 function say(t){$('msg').textContent=t;$('msg').scrollIntoView({block:'center'})}
 $('f').addEventListener('submit',e=>{e.preventDefault();
 say(!$('name').value.trim()||!$('phone').value.trim()?'Напишите имя и телефон.':'Это образец: заявка не отправлена. На рабочем сайте её получит владелец.')});
-$('call').onclick=()=>say('Это образец. Здесь будет звонок на номер фирмы: +996 XXX XXX XXX.');
-$('wa').onclick=()=>say('Это образец. Здесь откроется чат WhatsApp с фирмой.');
+$('call').onclick=()=>location.href='tel:+996777277783';
+$('wa').onclick=()=>location.href='https://wa.me/996777277783';
 </script>
 </body></html>
